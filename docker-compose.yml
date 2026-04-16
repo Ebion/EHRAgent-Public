@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    env_file:
+      - ./.env
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    env_file:
+      - ./.env
+    environment:
+      # Ensure the frontend calls the backend by service name when running in compose
+      BACKEND_URL: "http://backend:8000"
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
